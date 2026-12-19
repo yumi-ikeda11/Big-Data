@@ -1,0 +1,34 @@
+Gráfico 1: tiempos de Pandas y PySpark por tarea y tamaño
+Pandas fue más rápido en las 12 combinaciones medidas, y la brecha se achica a medida que crecen los datos, sin llegar a cerrarse en 1.000.000 de filas. El gráfico muestra la mediana de 5 repeticiones por tarea (filtro, agrupación, unión) en escala logarítmica en ambos ejes. Las líneas punteadas excluyen la primera repetición.
+• PySpark tiene un tiempo casi constante. Entre 50.000 y 1.000.000 de filas (20 veces más datos), su mediana se mueve entre 0,18 y 0,83 s: filtro ×1,6, agrupación ×0,9 y unión ×1,4. Casi todo el tiempo es costo fijo, la planificación del DAG, comunicación JVM-Python y reparto de tareas.
+• Pandas crece con el volumen. Con 20 veces más filas, tarda entre 6,7 y 12,3 veces más (filtro 0,0027 → 0,0210 s; agrupación 0,0133 → 0,0888 s; unión 0,0175 → 0,2145 s).
+• La razón Spark/Pandas baja con el tamaño. Filtro: 72 → 35 → 15. Agrupación: 25 → 8,3 → 3,5. Unión: 34 → 8,6 → 3,9. Esto confirma H1 (Pandas más rápido hasta 250.000 filas) y H2 (la brecha se reduce, pero Pandas sigue adelante en 1M).
+• La diferencia absoluta es chica para el negocio. En el peor caso (unión con 1M de filas), Spark tarda 0,6 s más. Además, solo arrancar la sesión de Spark costó 15,4 s, más que todas las tareas juntas. Frente al supuesto de cierre diario en menos de 15 minutos, ninguno de los dos motores está cerca del límite.
+
+Gráfico 2: ventas mensuales por canal
+Las ventas son estables mes a mes y el orden de los canales nunca cambia: web, app, tienda y marketplace. El gráfico suma el importe por mes y canal con el dataset de 1.000.000 de filas (enero 2024 a diciembre 2025).
+• Participación por canal: web 40%, app 30%, tienda 20% y marketplace 10% de las ventas totales. El ticket promedio es prácticamente el mismo en los cuatro canales (entre 132,6 y 132,9), así que la diferencia viene solo de la cantidad de transacciones, no de cuánto gasta cada cliente.
+• No hay tendencia ni estacionalidad. Las ventas totales por día se mantienen entre 179 mil y 184 mil (variación menor al 2%) durante los 24 meses.
+• Las caídas de febrero son un efecto de calendario. Febrero de 2025 vende 5.050 mil contra 5.717 mil de enero, pero tiene 28 días contra 31. Por día vende casi lo mismo: 184 mil en enero y 180 mil en febrero. Lo mismo explica la leve baja de diciembre de 2025, que solo incluye 30 días.
+Hallazgo de negocio: para comparar meses hay que usar ventas por día (o por día hábil), no el total mensual; si no, febrero parece una caída de demanda que no existe.
+
+Qué no permiten concluir los gráficos: 
+• Que Spark no sirva. El experimento usó una sola máquina con 2 núcleos y como máximo 1M de filas (15,8 MB en Parquet). Spark está pensado para varios nodos y volúmenes que no entran en memoria; condiciones no probadas. 
+• En qué tamaño Spark pasaría a ganar. Las curvas se acercan, pero extrapolar el cruce desde tres puntos es especulativo. En filtro la razón todavía es 15 veces, así que el cruce estaría mucho más lejos que en agrupación o unión.
+• Cómo se comportan con consultas simultáneas. Se midió una consulta por vez. La necesidad de tableros con unas 10 consultas a la vez (Parte A) queda sin evidencia.
+• Nada sobre el negocio real. El gráfico 2 muestra cómo se generaron los datos: el reparto 40/30/20/10 por canal y las fechas uniformes están en el código. Que web sea el canal principal o que no haya estacionalidad no dice nada de la empresa; sirve para validar el pipeline de agregación, no para tomar decisiones comerciales.
+
+Sesgos e incertidumbres.
+• Entorno compartido. Colab gratuito comparte CPU con otros usuarios, así que los tiempos pueden variar entre corridas. 
+• Pocas repeticiones. Con 5 repeticiones la mediana es robusta a un valor atípico, pero no permite calcular intervalos de confianza fiables. En tiempos de milisegundos (Pandas en filtro) el ruido del sistema pesa mucho en proporción.
+• Decisiones de configuración. Se fijó spark.sql.shuffle.partitions en 8 en lugar de 200 para no penalizar a Spark, y se le cacheó el DataFrame. Otra configuración daría otros números, aunque es poco probable que cambie quién gana a esta escala.
+• Datos sintéticos. Distribuciones limpias, sin nulos ni datos sucios y con pocas categorías (20). Datos reales con más cardinalidad o asimetría podrían cambiar el costo de la agrupación y la unión.
+
+Resultado contrario a la expectativa: el efecto de Spark (H3)
+H3 se cumplió solo en parte: la primera ejecución de Spark fue mucho más lenta únicamente con 50.000 filas, y en los tamaños mayores casi no se distingue. En el gráfico 1 esto se ve en que las líneas punteadas (sin la 1ª repetición) quedan casi encima de las llenas.
+Antes de medir, la verificación de equivalencia ya ejecutó las tres operaciones en Spark con los tres tamaños. La JVM ya estaba “caliente” y el arranque de la sesión se midió aparte. El arranque que queda se concentra en el primer tamaño medido. Lo mismo explicaría que la agrupación en Spark tarde más con 50.000 filas (0,34 s) que con 250.000 (0,20 s).
+
+
+
+
+
