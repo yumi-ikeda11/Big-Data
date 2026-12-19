@@ -1,0 +1,122 @@
+entorno,motor,tarea,filas,repeticion,tiempo_s,observaciones
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,arranque_sesion,0,1,19.297283,una sola vez; no depende del tamaño
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,carga,50000,1,0.01596,frío
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,carga,50000,2,0.013463,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,carga,50000,3,0.013166,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,carga,50000,4,0.019755,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,carga,50000,5,0.012872,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,carga,50000,1,1.112492,cache+count (1ª materialización)
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,carga,50000,2,0.501154,cache+count
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,carga,50000,3,0.581885,cache+count
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,carga,50000,4,0.38245,cache+count
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,carga,50000,5,0.396127,cache+count
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,filtro,50000,1,0.011881,frío
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,filtro,50000,1,0.365001,frío (JIT/plan)
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,filtro,50000,2,0.00335,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,filtro,50000,2,0.245366,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,filtro,50000,3,0.003442,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,filtro,50000,3,0.20845,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,filtro,50000,4,0.002556,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,filtro,50000,4,0.24447,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,filtro,50000,5,0.002423,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,filtro,50000,5,0.391574,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,agrupacion,50000,1,0.028936,frío
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,agrupacion,50000,1,1.924298,frío (JIT/plan)
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,agrupacion,50000,2,0.029595,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,agrupacion,50000,2,0.435011,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,agrupacion,50000,3,0.014474,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,agrupacion,50000,3,0.233498,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,agrupacion,50000,4,0.014959,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,agrupacion,50000,4,0.209247,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,agrupacion,50000,5,0.009107,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,agrupacion,50000,5,0.196404,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,union,50000,1,0.017645,frío
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,union,50000,1,0.974408,frío (JIT/plan)
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,union,50000,2,0.018438,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,union,50000,2,0.604875,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,union,50000,3,0.026112,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,union,50000,3,0.862605,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,union,50000,4,0.017913,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,union,50000,4,0.622329,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,union,50000,5,0.019337,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,union,50000,5,0.520774,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,carga,250000,1,0.049754,frío
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,carga,250000,2,0.053276,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,carga,250000,3,0.053114,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,carga,250000,4,0.049414,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,carga,250000,5,0.050015,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,carga,250000,1,0.963067,cache+count (1ª materialización)
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,carga,250000,2,0.750397,cache+count
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,carga,250000,3,0.819281,cache+count
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,carga,250000,4,1.37688,cache+count
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,carga,250000,5,1.400434,cache+count
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,filtro,250000,1,0.007731,frío
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,filtro,250000,1,0.228394,frío (JIT/plan)
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,filtro,250000,2,0.005515,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,filtro,250000,2,0.181406,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,filtro,250000,3,0.007459,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,filtro,250000,3,0.238549,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,filtro,250000,4,0.005634,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,filtro,250000,4,0.173592,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,filtro,250000,5,0.005902,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,filtro,250000,5,0.228234,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,agrupacion,250000,1,0.025058,frío
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,agrupacion,250000,1,0.202435,frío (JIT/plan)
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,agrupacion,250000,2,0.025863,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,agrupacion,250000,2,0.275527,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,agrupacion,250000,3,0.025576,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,agrupacion,250000,3,0.220717,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,agrupacion,250000,4,0.025472,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,agrupacion,250000,4,0.209665,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,agrupacion,250000,5,0.027448,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,agrupacion,250000,5,0.229499,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,union,250000,1,0.102538,frío
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,union,250000,1,0.98833,frío (JIT/plan)
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,union,250000,2,0.105056,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,union,250000,2,0.579433,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,union,250000,3,0.061429,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,union,250000,3,0.664677,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,union,250000,4,0.061389,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,union,250000,4,0.761639,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,union,250000,5,0.061603,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,union,250000,5,0.52692,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,carga,1000000,1,0.183134,frío
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,carga,1000000,2,0.182253,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,carga,1000000,3,0.213428,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,carga,1000000,4,0.299841,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,carga,1000000,5,0.323081,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,carga,1000000,1,3.473511,cache+count (1ª materialización)
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,carga,1000000,2,2.648987,cache+count
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,carga,1000000,3,2.606592,cache+count
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,carga,1000000,4,2.460477,cache+count
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,carga,1000000,5,4.852244,cache+count
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,filtro,1000000,1,0.031486,frío
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,filtro,1000000,1,0.37509,frío (JIT/plan)
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,filtro,1000000,2,0.028199,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,filtro,1000000,2,0.520609,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,filtro,1000000,3,0.03262,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,filtro,1000000,3,0.60471,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,filtro,1000000,4,0.05055,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,filtro,1000000,4,0.484696,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,filtro,1000000,5,0.023552,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,filtro,1000000,5,0.319415,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,agrupacion,1000000,1,0.086886,frío
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,agrupacion,1000000,1,0.40143,frío (JIT/plan)
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,agrupacion,1000000,2,0.089153,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,agrupacion,1000000,2,0.392778,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,agrupacion,1000000,3,0.089791,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,agrupacion,1000000,3,0.302479,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,agrupacion,1000000,4,0.085223,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,agrupacion,1000000,4,0.416892,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,agrupacion,1000000,5,0.121284,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,agrupacion,1000000,5,0.33658,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,union,1000000,1,0.230302,frío
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,union,1000000,1,1.10469,frío (JIT/plan)
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,union,1000000,2,0.479412,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,union,1000000,2,1.92779,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,union,1000000,3,0.372494,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,union,1000000,3,1.063856,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,union,1000000,4,0.229934,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,union,1000000,4,1.205677,caché de datos activa
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pandas,union,1000000,5,0.230387,
+Colab | 2 CPU | 13.6 GB RAM | pandas 2.2.3 | pyspark 4.2.1,pyspark,union,1000000,5,0.865032,caché de datos activa
