@@ -1,0 +1,27 @@
+PARTE E 
+Parte E: Reflexión crítica
+
+¿Spark fue más rápido en todos los casos?
+El mismo fue más lento en las 12 combinaciones medidas (3 tareas más la carga, cada una en 3 tamaños). Según la tarea y el tamaño, tardó entre 3,5 y 72 veces más que Pandas. La brecha se achica a medida que crecen los datos, en agrupación y unión con 1.000.000 de filas baja a menos de 4 veces. Aun así, en ningún caso se invirtió. Además, solo iniciar la sesión de Spark llevó 15,4 s, más que todas las tareas medidas juntas. A esta escala, el costo fijo de coordinar la JVM, planificar y repartir tareas pesa más que el beneficio de paralelizar.
+
+¿Qué límites tiene una medición en Google Colab o en una sola computadora?
+
+-No hay distribución real. Spark corrió en modo local con 2 núcleos, sin varios nodos ni red entre ellos. Medimos su costo fijo, pero no su ventaja principal que es repartir datos que no entran en una sola máquina.
+-Entorno compartido y variable. Colab comparte CPU con otros usuarios. Dos corridas del mismo notebook dieron medianas distintas (por ejemplo, filtro con 1M en Spark: 0,19 s en una y 0,30 s en otra). El orden de los resultados se mantuvo, pero las cifras exactas no son estables.
+-Volumen chico frente a la memoria. El mayor dataset ocupa 15,8 MB en Parquet y la máquina tiene 13,6 GB de RAM. Nunca probamos el escenario en que los datos no entran en memoria, que es justamente donde Pandas falla y Spark se vuelve necesario.
+-Datos sintéticos y pocas repeticiones. Los datos son limpios y uniformes, y 5 repeticiones no alcanzan para intervalos de confianza fiables.
+
+¿Cuándo conviene escalar verticalmente antes que distribuir?
+Conviene escalar verticalmente (una máquina con más RAM y núcleos) mientras los datos entren cómodos en la memoria de un solo equipo y los tiempos cumplan el objetivo de negocio. Es nuestro caso el cierre diario tiene un margen supuesto de 15 minutos y hoy se resuelve en menos de un segundo. Una máquina más grande sale más barata y es más simple de operar que un clúster, y no exige que el equipo aprenda y mantenga Spark. 
+Esto pesa mucho porque el equipo es chico y el costo de operar es tan importante como la velocidad. Antes de distribuir, también conviene probar motores de una sola máquina más eficientes que Pandas, como Polars o DuckDB. Distribuir se justifica cuando los datos superan la RAM disponible, cuando crecen a un ritmo que ninguna máquina va a acompañar, o cuando hace falta tolerancia a fallos y procesar muchas cargas en paralelo.
+
+¿Qué evidencia falta para decidir una migración productiva?
+
+-Volúmenes reales de la empresa y su ritmo de crecimiento, que hoy no tenemos.
+-SLA reales: cuánto puede tardar el cierre diario y cada cuánto deben refrescarse los tableros. Los 15 minutos y los 30 a 60 minutos son supuestos nuestros.
+-Pruebas con concurrencia: cómo responde cada opción con unas 10 consultas simultáneas.
+-Pruebas con datos mayores que la memoria, y en un clúster real (por ejemplo, Databricks o EMR), para ver si Spark efectivamente supera a una sola máquina y a partir de qué volumen.
+-Datos reales, con nulos, duplicados y más categorías, que cambian el costo de agrupar y unir.
+-Costo total: infraestructura más horas del equipo para desarrollar y mantener cada alternativa.
+
+Con la evidencia actual, la recomendación es no migrar a Spark, seguir con Pandas (o Polars/DuckDB) y revisar la decisión cuando los volúmenes reales se acerquen al límite de memoria de una máquina.
