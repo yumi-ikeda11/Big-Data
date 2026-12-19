@@ -1,3 +1,4 @@
+## Parte C: Arquitecturas alternativas
 Digamos que la compañía registra, al menos, transacciones, productos y
 eventos de navegación. Se necesita, entonces, mantener y modelar tres
 registros: un registro de transacciones, un catálogo de productos y un
